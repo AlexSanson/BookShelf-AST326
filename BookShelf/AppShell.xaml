@@ -3,12 +3,16 @@
     x:Class="BookShelf.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:BookShelf"
+    xmlns:views="clr-namespace:BookShelf.Views"
     Title="BookShelf">
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        ContentTemplate="{DataTemplate views:BookSearchPage}"
+        Route="BookSearchPage" />
+    <ShellContent
+        Title="My Books"
+        ContentTemplate="{DataTemplate views:MyBooksPage}" />
+
 
 </Shell>
