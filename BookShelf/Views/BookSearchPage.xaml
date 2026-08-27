@@ -1,14 +1,62 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="BookShelf.Views.BookSearchPage">
+             xmlns:models="clr-namespace:BookShelf.Models"
+             x:Class="BookShelf.Views.BookSearchPage"
+             Title="Search Books">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
-            
-        </VerticalStackLayout>
-    </ScrollView>
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="12">
+
+        <SearchBar
+            x:Name="BookSearchBar"
+            Grid.Row="0"
+            Placeholder="Search by title, author, or subject"
+            SearchButtonPressed="OnSearchButtonPressed" />
+
+        <HorizontalStackLayout
+            Grid.Row="1"
+            Spacing="10">
+            <ActivityIndicator
+                x:Name="SearchProgress"
+                IsRunning="False"
+                IsVisible="False" />
+            <Label
+                x:Name="StatusLabel"
+                Text="Enter a search above."
+                VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <CollectionView
+            x:Name="SearchResults"
+            Grid.Row="2"
+            SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label
+                    Margin="0,30,0,0"
+                    HorizontalTextAlignment="Center"
+                    Text="No search results to display." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:BookSearchItem">
+                    <Border
+                        Margin="0,0,0,10"
+                        Padding="15"
+                        StrokeThickness="1">
+                        <VerticalStackLayout Spacing="5">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Text="{Binding Title}" />
+                            <Label Text="{Binding Author, StringFormat='By {0}'}" />
+                            <Label Text="{Binding FirstPublishYear, StringFormat='First published: {0}'}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 
 </ContentPage>
